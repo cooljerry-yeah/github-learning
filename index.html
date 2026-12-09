@@ -42,6 +42,36 @@
 </head>
 <body>
 
+    <h2>人數與產能設定</h2>
+
+<label>作業人數：</label>
+<input type="number" id="people" value="1" min="1">
+
+<label>單站工時（秒）：</label>
+<input type="number" id="workTime" value="60" min="1">
+
+<button onclick="calculateOutput()">計算產能</button>
+
+<p id="result"></p>
+
+<script>
+function calculateOutput() {
+    const people = Number(document.getElementById("people").value);
+    const workTime = Number(document.getElementById("workTime").value);
+
+    if (people <= 0 || workTime <= 0) {
+        document.getElementById("result").innerText = "請輸入正確數值";
+        return;
+    }
+
+    const output8 = Math.floor(8 * 3600 * people / workTime);
+    const output10 = Math.floor(10 * 3600 * people / workTime);
+
+    document.getElementById("result").innerText =
+        `8小時產能：${output8} 台；10小時產能：${output10} 台`;
+}
+</script>
+    
 <div class="container">
     <h2>工廠生產效率計算器</h2>
     <hr>
