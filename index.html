@@ -1,1 +1,87 @@
 
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工廠生產效率計算器</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            padding: 30px;
+            text-align: center;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 20px;
+            line-height: 2;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>工廠生產效率計算器</h2>
+
+    <p>單台作業時間（秒）</p>
+    <input type="number" id="seconds" value="60" min="1">
+
+    <p>站點數量</p>
+    <input type="number" id="stations" value="2" min="1">
+
+    <br><br>
+    <button onclick="calculate()">開始計算</button>
+
+    <div class="result" id="result">
+        等待計算...
+    </div>
+</div>
+
+<script>
+function calculate() {
+    const seconds = Number(document.getElementById("seconds").value);
+    const stations = Number(document.getElementById("stations").value);
+
+    if (seconds <= 0 || stations <= 0 ||
+        !Number.isFinite(seconds) || !Number.isFinite(stations)) {
+        document.getElementById("result").innerHTML =
+            "請輸入大於 0 的有效數字";
+        return;
+    }
+
+    const hourly = 3600 / seconds * stations;
+    const output8 = hourly * 8;
+    const output10 = hourly * 10;
+
+    document.getElementById("result").innerHTML =
+        "每小時產量：" + Math.floor(hourly) + " 台<br>" +
+        "8 小時產量：" + Math.floor(output8) + " 台<br>" +
+        "10 小時產量：" + Math.floor(output10) + " 台";
+}
+</script>
+
+</body>
+</html>
+
